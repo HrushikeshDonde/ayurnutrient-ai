@@ -1,0 +1,6 @@
+{
+  "name": "AyurNutrient AI",
+  "description": "Intelligent Health History & Adaptive Nutrition Agent for longitudinal lab report comparison, unit-safe trend visualization, and multilingual nutrition insights.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

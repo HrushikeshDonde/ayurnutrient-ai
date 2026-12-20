@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-mint-canvas: #f4f9f6;
+  --color-forest: #1b4332;
+  --color-forest-hover: #143326;
+  --color-teal-accent: #2d6a4f;
+  --color-sage-surface: #eaf3ee;
+  --color-sage-border: #d5e4dc;
+  --color-ink: #172a22;
+  --color-ink-muted: #4b6358;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-mint-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #2d6a4f;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@page {
+  size: auto;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #172a22 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-brief-sheet {
+    border: 1px solid #c9d8d0 !important;
+    background-color: #ffffff !important;
+    color: #172a22 !important;
+    box-shadow: none !important;
+    border-radius: 6px !important;
+    padding: 16px !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-table-header {
+    background-color: #eef5f1 !important;
+    color: #1b4332 !important;
+  }
+
+  .print-amber-box {
+    background-color: #fffbf0 !important;
+    border: 1px solid #e0c383 !important;
+    color: #78350f !important;
+  }
+}
+
